@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Enrolment - School Management</title>
+    <title>Enrollment - School Management</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; color: #333; min-height: 100vh; display: flex; flex-direction: column; }
@@ -40,13 +40,13 @@
         <a href="students.html">Students</a>
         <a href="subjects.html">Subjects</a>
         <a href="courses.html">Courses</a>
-        <a href="enrolment.html" class="active">Enrolment</a>
+        <a href="enrolment.html" class="active">Enrollment</a>
     </nav>
 
     <main>
         <div class="container">
             <div class="form-section">
-                <h2 id="formTitle">Add Enrolment</h2>
+                <h2 id="formTitle">Add Enrollment</h2>
                 <input type="hidden" id="enrollmentId">
                 <!-- CREATE: a student is not yet existing -> send student details (not studentId). -->
                 <div class="form-row">
@@ -73,13 +73,13 @@
                     <select id="subjectIds" multiple size="5" aria-label="Subjects"></select>
                 </div>
                 <div class="form-row">
-                    <button onclick="saveEnrollment()">Save Enrolment</button>
+                    <button onclick="saveEnrollment()">Save Enrollment</button>
                     <button onclick="resetForm()" style="background:#95a5a6;">Cancel</button>
                 </div>
             </div>
 
             <div class="table-section">
-                <h2>Enrolments</h2>
+                <h2>Enrollments</h2>
                 <table>
                     <thead>
                         <tr>
@@ -258,7 +258,7 @@
                     const err = await res.json().catch(() => ({}));
                     throw new Error(err.error || `Error ${res.status}`);
                 }
-                alert(`Enrolment ${id ? 'updated' : 'created'} successfully.`);
+                alert(`Enrollment ${id ? 'updated' : 'created'} successfully.`);
                 resetForm();
                 loadEnrollments();
             } catch (err) {
@@ -271,12 +271,12 @@
         async function editEnrollment(id) {
             try {
                 const res = await fetch(`${ENROLLMENTS_API_BASE}/${id}`);
-                if (!res.ok) throw new Error(`Enrolment not found`);
+                if (!res.ok) throw new Error(`Enrollment not found`);
                 const e = await res.json();
                 document.getElementById('enrollmentId').value = e.id;
                 document.getElementById('courseId').value = e.courseId;
                 document.getElementById('enrollDate').value = (e.enrollDate ?? '').toString().slice(0, 10);
-                document.getElementById('formTitle').textContent = 'Edit Enrolment';
+                document.getElementById('formTitle').textContent = 'Edit Enrollment';
             } catch (err) {
                 console.error(err);
                 alert(err.message);
@@ -289,7 +289,7 @@
             try {
                 const res = await fetch(`${ENROLLMENTS_API_BASE}/${id}`, { method: 'DELETE' });
                 if (!res.ok) throw new Error(`Failed to delete: ${res.status}`);
-                alert('Enrolment deleted.');
+                alert('Enrollment deleted.');
                 loadEnrollments();
             } catch (err) {
                 console.error(err);
@@ -307,7 +307,7 @@
             document.getElementById('enrollDate').value = '';
             // clear multi-select selection
             Array.from(document.getElementById('subjectIds').options).forEach(o => o.selected = false);
-            document.getElementById('formTitle').textContent = 'Add Enrolment';
+            document.getElementById('formTitle').textContent = 'Add Enrollment';
         }
 
         // Load enrolments + subjects + courses on page load
